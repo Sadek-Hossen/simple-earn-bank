@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <div>
+    <h1>couns : <p id="counts">0</p></h1>
+    <input id="inputs" style="padding: 20px; font-size: 20px;" type="number">
+    <button id="submitBtn" style="padding: 20px;">submit</button>
+  </div>  
+
+  <script>
+    let counts = document.getElementById("counts")
+    let inputs = document.getElementById("inputs")
+    let submitBtn = document.getElementById("submitBtn")
+  
+  submitBtn.onclick= function(){
+    let inputValue = inputs.value;
+    counts.innerHTML =inputValue;
+
+  }
+
+  </script>
+</body>
+</html>

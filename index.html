@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Money Calculator</title>
+</head>
+<body>
+  <div style="display: flex; gap: 20px; justify-content: space-around;"> 
+    <div style="color: green;"><h1>Earn :</h1> <h1 id="earn">0</h1></div>
+    <div style="color: rgb(28, 28, 16);"><h1>Total :</h1> <h1 id="total">0</h1></div>   
+    <div style="color: red;"><h1>Cost :</h1> <h1 id="cost">0</h1></div> 
+  </div>  
+
+  <div style="display: flex; justify-content: space-around; margin-top: 100px;">  
+    <div>
+      <h1>Add Money</h1> 
+      <input id="addMoney" type="number" style="padding: 20px; font-size: 20px;" placeholder="TK">
+      <button id="AddBtn" style="padding: 20px; cursor: pointer; background-color: aqua;">Add Money</button>
+    </div>
+
+    <div>
+      <h1>Cost Money</h1> 
+      <input id="ConstField" type="number" style="padding: 20px; font-size: 20px;" placeholder="TK">
+      <button id="costBtn" style="padding: 20px; cursor: pointer; background-color: aqua;">Cost Money</button>
+    </div>
+  </div>
+
+  <script>
+    let earn = document.getElementById("earn");
+    let total = document.getElementById("total");
+    let cost = document.getElementById("cost");
+    let addMoney = document.getElementById("addMoney");
+    let ConstField = document.getElementById("ConstField");
+    let AddBtn = document.getElementById("AddBtn");
+    let costBtn = document.getElementById("costBtn");
+
+  
+    let totalAmount = 0;
+    let earnAmount = 0;
+    let costAmount = 0;
+
+    // Add Money Button
+    AddBtn.onclick = function() {
+      let addValue = Number(addMoney.value);
+      if (addValue > 0) {
+        earnAmount += addValue;
+        totalAmount += addValue;
+
+        earn.innerHTML = earnAmount;
+        total.innerHTML = totalAmount;
+      }
+      addMoney.value = "";
+    }
+
+    // Cost Money Button
+    costBtn.onclick = function() {
+      let costValue = Number(ConstField.value);
+      if (costValue > 0 && costValue <= totalAmount) {
+        costAmount += costValue;
+        totalAmount -= costValue;
+
+        cost.innerHTML = costAmount;
+        total.innerHTML = totalAmount;
+      }
+      ConstField.value = "";
+    }
+  </script>
+</body>
+</html>
